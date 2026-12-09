@@ -3,6 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
 import { TextField } from '@/components/Fields'
 import { useState } from 'react'
+import { trackBuild } from '@/lib/gtag'
 
 export default function Form(props) {
   const data = {}
@@ -60,6 +61,9 @@ export default function Form(props) {
     a.href = window.URL.createObjectURL(blob)
     a.download = `${form.pluginSlug}.zip`
     a.click()
+    if (response.ok) {
+      trackBuild()
+    }
     reset()
     setLoading(false)
     props.onSubmit()
