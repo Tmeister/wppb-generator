@@ -13,3 +13,14 @@ export const event = ({ action, category, label, value }) => {
     value: value,
   })
 }
+
+// Browser-side record of a generated plugin download. Uses a distinct event
+// name so it is not double counted with the server-side `wppb_build` event.
+export const trackBuild = () => {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
+    return
+  }
+  window.gtag('event', 'wppb_build_client', {
+    event_category: 'build-plugin',
+  })
+}
