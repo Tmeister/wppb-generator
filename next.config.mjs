@@ -8,6 +8,15 @@ const nextConfig = {
   images: {
     domains: ['secure.gravatar.com', 'ps.w.org'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/frost',
+        destination: 'https://frostwp.com/',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 const withMDX = nextMDX({
